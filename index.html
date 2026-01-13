@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cardápio A.M Lanche & Bar</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --orange: #ff6a00; 
+            --dark: #2d3436;
+            --red-price: #e84118;
+            --bg-page: #f9f9f9;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 20px 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 40px;
+            background-image: url('./images/am.png');
+            background-size: 100% auto;
+            background-position: top center;
+            background-attachment: fixed;
+            background-repeat: repeat-y;
+            background-color: var(--orange);
+        }
+
+        .page {
+            /* AQUI ESTÁ O SEGREDO DA IMERSÃO: */
+            /* Usamos rgba para dar transparência (0.93 = 93% visível, 7% transparente) */
+            background: rgba(255, 255, 255, 0.93);
+            /* Uma sombra mais suave e difusa ajuda a "assentar" o cardápio no fundo */
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+            
+            width: 100%;
+            max-width: 700px;
+            border-radius: 0px; 
+            border: none;
+            padding: 40px;
+            position: relative;
+            /* Adiciona um leve desfoque no fundo atrás do cardápio para dar mais realismo (funciona em navegadores modernos) */
+            backdrop-filter: blur(5px); 
+        }
+
+        /* NOVO LAYOUT DO CABEÇALHO */
+        .header {
+            display: flex; /* Para colocar as imagens e o texto lado a lado */
+            align-items: center;
+            justify-content: center;
+            gap: 20px; /* Espaço entre os desenhos e o texto */
+            border-bottom: 5px solid var(--orange);
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+        }
+
+        /* Bloco central de texto */
+        .header-text {
+            text-align: center;
+        }
+
+        .header p {
+            font-weight: 700;
+            margin: 0;
+            letter-spacing: 2px;
+            color: var(--orange);
+            font-size: 1.1rem;
+        }
+
+        .header h1 {
+            font-family: 'Fredoka One', cursive;
+            font-size: 3.5rem;
+            margin: 0;
+            color: var(--dark);
+            text-transform: uppercase;
+            line-height: 1;
+        }
+
+        /* Estilo para os novos desenhos no cabeçalho */
+        .header-img {
+            height: 80px; /* Tamanho do desenho */
+            width: auto;
+            filter: drop-shadow(2px 4px 6px rgba(0,0,0,0.2)); /* Sombra leve no desenho */
+        }
+
+        /* Inclinação para a esquerda */
+        .rotate-left {
+            transform: rotate(-15deg);
+        }
+
+        /* Inclinação para a direita */
+        .rotate-right {
+            transform: rotate(15deg);
+        }
+
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: var(--dark);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 0px;
+            margin: 35px 0 20px 0;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+
+        .section-header img {
+            width: 45px;
+            height: 45px;
+            object-fit: contain;
+        }
+
+        .section-header h2 {
+            margin: 0;
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.6rem;
+            letter-spacing: 1px;
+        }
+
+        .item {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding: 15px 0;
+            border-bottom: 1px dashed #ccc;
+            gap: 10px;
+        }
+
+        .item-content {
+            display: flex;
+            gap: 15px;
+            flex: 1;
+        }
+
+        .num {
+            background: var(--orange);
+            color: white;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-family: 'Fredoka One', cursive;
+            font-size: 1rem;
+            flex-shrink: 0;
+            margin-top: 2px;
+            box-shadow: 2px 2px 0px var(--dark);
+        }
+
+        .text b {
+            font-size: 1.2rem;
+            display: block;
+            color: var(--dark);
+            text-transform: uppercase;
+        }
+
+        .text span {
+            font-size: 0.75rem;
+            color: #666;
+            display: block;
+            line-height: 1.4;
+            text-transform: uppercase;
+            margin-top: 4px;
+            font-weight: 600;
+        }
+
+        .price-tag {
+            border: 3px solid var(--red-price);
+            background: #fff;
+            color: var(--red-price);
+            padding: 6px 14px;
+            border-radius: 5px;
+            font-weight: 900;
+            font-size: 1.2rem;
+            min-width: 85px;
+            text-align: center;
+            box-shadow: 3px 3px 0px var(--red-price);
+            font-family: 'Fredoka One', cursive;
+            flex-shrink: 0;
+        }
+
+        @media (max-width: 600px) {
+            .page { padding: 25px 15px; }
+            /* No celular, diminuímos um pouco os desenhos e o texto para caber tudo */
+            .header h1 { font-size: 2.2rem; }
+            .header-img { height: 50px; } 
+            .header { gap: 10px; }
+
+            .section-header h2 { font-size: 1.3rem; }
+            .price-tag { min-width: 75px; font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="page">
+    <div class="header">
+        <img src="./images/desenho.png" alt="Burger Desenho" class="header-img rotate-left">
+        <div class="header-text">
+            <p>A.M LANCHE & BAR</p>
+            <h1>CARDÁPIO</h1>
+        </div>
+        <img src="./images/desenho.png" alt="Burger Desenho" class="header-img rotate-right">
+    </div>
+
+    <div class="section-header">
+        <img src="./images/pastel.png" alt="Pastel">
+        <h2>Pastéis</h2>
+    </div>
+
+    <div class="item"><div class="item-content"><div class="num">1</div><div class="text"><b>Frango</b></div></div><div class="price-tag">4,00</div></div>
+    <div class="item"><div class="item-content"><div class="num">2</div><div class="text"><b>Pizza</b></div></div><div class="price-tag">4,00</div></div>
+    <div class="item"><div class="item-content"><div class="num">3</div><div class="text"><b>Misto</b></div></div><div class="price-tag">4,00</div></div>
+    <div class="item"><div class="item-content"><div class="num">4</div><div class="text"><b>Carne Seca</b></div></div><div class="price-tag">5,00</div></div>
+    <div class="item"><div class="item-content"><div class="num">5</div><div class="text"><b>Queijo</b></div></div><div class="price-tag">4,00</div></div>
+    <div class="item"><div class="item-content"><div class="num">6</div><div class="text"><b>Calabresa</b></div></div><div class="price-tag">5,00</div></div>
+    <div class="item"><div class="item-content"><div class="num">7</div><div class="text"><b>Tudo</b><span>(CARNE, FRANGO, PRESUNT0, QUEIJO, CATUPIRY, TOMATE, CEBOLA E CALABRESA)</span></div></div><div class="price-tag">9,00</div></div>
+    <div class="item"><div class="item-content"><div class="num">8</div><div class="text"><b>Rasga o bucho</b><span>(CARNE, FRANGO, PRESUNT0, QUEIJO, CATUPIRY, CALABRESA, TOMATE, CEBOLA E ORÉGANO)</span></div></div><div class="price-tag">13,00</div></div>
+    <div class="item"><div class="item-content"><div class="num">9</div><div class="text"><b>Coxinha</b></div></div><div class="price-tag">2,50</div></div>
+
+    <div class="section-header">
+        <img src="./images/cuscuz.png" alt="Cuscuz">
+        <h2>Cuscuz Recheado</h2>
+    </div>
+    
+    <div class="item"><div class="item-content"><div class="num">1</div><div class="text"><b>Frango</b></div></div><div class="price-tag">6,00</div></div>
+    <div class="item"><div class="item-content"><div class="num">2</div><div class="text"><b>Misto</b></div></div><div class="price-tag">6,00</div></div>
+    <div class="item"><div class="item-content"><div class="num">3</div><div class="text"><b>Dois Recheios</b><span>(PREÇO DEPENDE DA COMBINAÇÃO)</span></div></div><div class="price-tag" style="font-size: 0.8rem;">VALOR A COMB.</div></div>
+    <div class="item"><div class="item-content"><div class="num">4</div><div class="text"><b>Carne</b></div></div><div class="price-tag">8,00</div></div>
+    <div class="item"><div class="item-content"><div class="num">5</div><div class="text"><b>Calabresa</b></div></div><div class="price-tag">8,00</div></div>
+
+    <div class="section-header">
+        <img src="https://cdn-icons-png.flaticon.com/512/2405/2405479.png" alt="Suco">
+        <h2>Sucos</h2>
+    </div>
+    
+    <div class="item"><div class="item-content"><div class="num">1</div><div class="text"><b>Maracujá</b></div></div><div class="price-tag">5,00</div></div>
+    <div class="item"><div class="item-content"><div class="num">2</div><div class="text"><b>Graviola</b></div></div><div class="price-tag">5,00</div></div>
+    <div class="item"><div class="item-content"><div class="num">3</div><div class="text"><b>Cajá</b></div></div><div class="price-tag">5,00</div></div>
+    <div class="item"><div class="item-content"><div class="num">4</div><div class="text"><b>Cajá-Ambú</b></div></div><div class="price-tag">5,00</div></div>
+    <div class="item"><div class="item-content"><div class="num">5</div><div class="text"><b>Goiaba</b></div></div><div class="price-tag">5,00</div></div>
+    <div class="item"><div class="item-content"><div class="num">6</div><div class="text"><b>Manga</b></div></div><div class="price-tag">5,00</div></div>
+    <div class="item"><div class="item-content"><div class="num">7</div><div class="text"><b>Abacaxi</b></div></div><div class="price-tag">5,00</div></div>
+    <div class="item"><div class="item-content"><div class="num">8</div><div class="text"><b>Tamarindo</b></div></div><div class="price-tag">5,00</div></div>
+    <div class="item"><div class="item-content"><div class="num">9</div><div class="text"><b>Acerola</b></div></div><div class="price-tag">5,00</div></div>
+</div>
+
+<div class="page">
+    <div class="header">
+        <h1>SANDUÍCHE</h1>
+    </div>
+
+    <div class="section-header">
+        <img src="https://cdn-icons-png.flaticon.com/512/3075/3075977.png" alt="Burger">
+        <h2>Simples</h2>
+    </div>
+
+    <div class="item"><div class="item-content"><div class="num">1</div><div class="text"><b>Frango</b><span>(MUSSARELA, FRANGO, TOMATE, CENOURA, ALFACE, MAIONESE E KETCHUP)</span></div></div><div class="price-tag">6,00</div></div>
+    <div class="item"><div class="item-content"><div class="num">2</div><div class="text"><b>Misto</b><span>(MUSSARELA, PRESUNTO, TOMATE, CENOURA, ALFACE, MAIONESE E KETCHUP)</span></div></div><div class="price-tag">6,00</div></div>
+    <div class="item"><div class="item-content"><div class="num">3</div><div class="text"><b>Calabresa</b><span>(MUSSARELA, CALABRESA, TOMATE, CENOURA, ALFACE, MAIONESE E KETCHUP)</span></div></div><div class="price-tag">8,00</div></div>
+    <div class="item"><div class="item-content"><div class="num">4</div><div class="text"><b>Eggs</b><span>(CALABRESA, OVO, TOMATE, CENOURA, ALFACE, MAIONESE E KETCHUP)</span></div></div><div class="price-tag">9,00</div></div>
+    <div class="item"><div class="item-content"><div class="num">5</div><div class="text"><b>Bacon</b><span>(MUSSARELA, BACON, TOMATE, CENOURA, ALFACE, MAIONESE E KETCHUP)</span></div></div><div class="price-tag">8,00</div></div>
+    <div class="item"><div class="item-content"><div class="num">6</div><div class="text"><b>Bacon com ovo</b><span>(OVO, BACON, MUSSARELA E VERDURAS)</span></div></div><div class="price-tag">9,00</div></div>
+
+    <div class="section-header">
+        <img src="https://cdn-icons-png.flaticon.com/512/3075/3075977.png" alt="Burger">
+        <h2>Completos</h2>
+    </div>
+
+    <div class="item"><div class="item-content"><div class="num">6</div><div class="text"><b>X-GG</b><span>(PRESUNTO, MUSSARELA, HAMBÚRGUER, TOMATE, ALFACE, CENOURA, MAIONESE E KETCHUP)</span></div></div><div class="price-tag">7,00</div></div>
+    <div class="item"><div class="item-content"><div class="num">7</div><div class="text"><b>X-Burguer</b><span>(MUSSARELA, HAMBÚRGUER, TOMATE, ALFACE, MAIONESE E KETCHUP)</span></div></div><div class="price-tag">6,00</div></div>
+    <div class="item"><div class="item-content"><div class="num">8</div><div class="text"><b>X-Bacon</b><span>(MUSSARELA, FRANGO, PRESUNTO, OVO, BATATA PALHA, BACON, CENOURA, CALABRESA, TOMATE, KETCHUP E MAIONESE)</span></div></div><div class="price-tag">11,00</div></div>
+    <div class="item"><div class="item-content"><div class="num">9</div><div class="text"><b>X-Tudo</b><span>(MUSSARELA, FRANGO, PRESUNTO, OVO, BATATA PALHA, HAMBÚRGUER, CENOURA, CALABRESA, TOMATE, KETCHUP E MAIONESE)</span></div></div><div class="price-tag">10,00</div></div>
+    <div class="item"><div class="item-content"><div class="num">10</div><div class="text"><b>Frango com Bacon</b><span>(FRANGO, BACON, MUSSARELA, TOMATE, ALFACE, CENOURA, KETCHUP E MAIONESE)</span></div></div><div class="price-tag">10,00</div></div>
+    <div class="item"><div class="item-content"><div class="num">11</div><div class="text"><b>X-Tudão</b><span>(PRESUNTO, MUSSARELA, HAMBÚRGUER, BACON, CEBOLA, BATATA-PALHA, FRANGO E CALABRESA)</span></div></div><div class="price-tag">12,00</div></div>
+    <div class="item"><div class="item-content"><div class="num">12</div><div class="text"><b>X-A.M ESPECIAL</b><span>(HAMBÚRGUER 90G, BACON, CALABRESA, FRANGO, O DOBRO DE PRESUNTO, OVO, MUSSARELA, CHEDDAR, BATATA PALHA, ALFACE, TOMATE, CENOURA E MILHO)</span></div></div><div class="price-tag">18,00</div></div>
+</div>
+
+</body>
+</html>
